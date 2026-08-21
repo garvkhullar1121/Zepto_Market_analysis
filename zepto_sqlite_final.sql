@@ -10,14 +10,7 @@
 -- ============================================================
 SELECT name FROM sqlite_master WHERE type = 'table';
 
--- Jo naam dikhe (zepto / zepto_v2 / Sheet1 / jo bhi) wo yaad rakho.
--- Neeche STEP 3 mein wahi naam daalna hai.
 
--- column order confirm karne ke liye (naam galat ho sakte hain, ORDER matter karta hai):
--- PRAGMA table_info(zepto_v2);
--- Order aisa hona chahiye:
---   1 category  2 name  3 mrp  4 discountPercent  5 availableQuantity
---   6 discountedSellingPrice  7 weightInGms  8 outOfStock  9 quantity
 
 
 -- ============================================================
@@ -38,26 +31,18 @@ CREATE TABLE zepto_clean (
 );
 
 
--- ============================================================
--- STEP 3 : data copy karo  <<< YAHAN APNA TABLE NAAM DAALO >>>
--- SELECT * positional hai - source ke column names kuch bhi hon, fark nahi padta.
--- ============================================================
-INSERT INTO zepto_clean
-SELECT * FROM zepto_v2;          -- <<< EDIT: apna imported table naam
 
--- Agar "table has 10 columns but 9 values" error aaye, matlab import ne
--- ek extra ID column bana diya hai. Tab upar wali line ki jagah ye chalao:
---   INSERT INTO zepto_clean
---   SELECT "col2","col3","col4","col5","col6","col7","col8","col9","col10"
---   FROM zepto_v2;
--- (PRAGMA table_info se actual naam dekh ke likhna)
+
+INSERT INTO zepto_clean
+SELECT * FROM zepto_v2;          
+
 
 
 -- ============================================================
 -- STEP 4 : cleaning
 -- ============================================================
 
--- agar header row bhi data ban gayi thi to hatao
+
 DELETE FROM zepto_clean WHERE LOWER(TRIM(name)) = 'name';
 
 -- 'True'/'False' text ko 0/1 banao
