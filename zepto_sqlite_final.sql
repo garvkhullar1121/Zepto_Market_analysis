@@ -1,9 +1,7 @@
 -- ============================================================
 -- ZEPTO ANALYSIS | SQLite (sqliteonline.com)
 --
--- Ye script CSV ke column names pe depend NAHI karta.
--- Bas STEP 1 aur STEP 3 padho, ek naam edit karo, baaki as-is chalao.
--- Har statement alag select karke Ctrl+Enter maaro.
+
 -- ============================================================
 
 
