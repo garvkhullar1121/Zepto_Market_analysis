@@ -6,7 +6,7 @@
 
 
 -- ============================================================
--- STEP 1 : apna imported table ka naam pata karo
+-- STEP 1 : FINDING IMPORTED TABLE
 -- ============================================================
 SELECT name FROM sqlite_master WHERE type = 'table';
 
@@ -14,7 +14,7 @@ SELECT name FROM sqlite_master WHERE type = 'table';
 
 
 -- ============================================================
--- STEP 2 : saaf table banao proper naamon ke saath
+-- STEP 2 : NEW TABLE
 -- ============================================================
 DROP TABLE IF EXISTS zepto_clean;
 
